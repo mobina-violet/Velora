@@ -18,21 +18,31 @@ export function BrandLogo({
       href="/"
       aria-label="Velora home"
       className={cn(
-        "inline-flex items-center shrink-0",
+        "inline-flex shrink-0 items-center gap-2 whitespace-nowrap",
         className
       )}
     >
       <Image
-        src={
-          variant === "dark"
-            ? "/brand/logo-white.svg"
-            : "/brand/logo.svg"
-        }
-        alt="Velora"
-        width={132}
-        height={40}
-        className="h-9 w-auto object-contain"
+        src="/brand/logo-icon.svg"
+        alt=""
+        width={32}
+        height={32}
+        className={cn(
+          "size-8 shrink-0 object-contain",
+          variant === "dark" && "brightness-0 invert"
+        )}
       />
+
+      <span
+        className={cn(
+          "font-display text-[28px] font-medium leading-none tracking-[-0.04em]",
+          variant === "dark"
+            ? "text-white"
+            : "text-burgundy"
+        )}
+      >
+        Velora
+      </span>
     </Link>
   );
 }

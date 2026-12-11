@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -6,19 +5,11 @@ import Link from "next/link";
 
 import { motion, useReducedMotion } from "motion/react";
 
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Menu,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 import { BrandLogo } from "./brand-logo";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  navigation,
-  productNavigation,
-} from "@/config/navigation";
+import { navigation, productNavigation } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -47,22 +38,14 @@ export function Navbar() {
       }
     }
 
-    document.addEventListener(
-      "pointerdown",
-      handleOutsideClick
-    );
+    document.addEventListener("pointerdown", handleOutsideClick);
 
     return () => {
-      document.removeEventListener(
-        "pointerdown",
-        handleOutsideClick
-      );
+      document.removeEventListener("pointerdown", handleOutsideClick);
     };
   }, []);
 
-  function handleEscape(
-    event: React.KeyboardEvent<HTMLElement>
-  ) {
+  function handleEscape(event: React.KeyboardEvent<HTMLElement>) {
     if (event.key !== "Escape") return;
 
     if (productOpen) {
@@ -80,8 +63,7 @@ export function Navbar() {
     <header
       ref={navbarRef}
       onKeyDown={handleEscape}
-      className="fixed inset-x-0 top-4 z-50 px-4"
-    >
+      className="fixed inset-x-0 top-4 z-50 px-4">
       <nav
         aria-label="Main navigation"
         className="
@@ -91,17 +73,21 @@ export function Navbar() {
           bg-background/80 p-2
           shadow-[0_8px_40px_rgba(128,38,60,0.12)]
           backdrop-blur-xl
-        "
-      >
+        ">
         {/* Brand */}
 
-        <div className="
-          rounded-full bg-linear-to-br
-          from-burgundy to-wine px-5 py-3
-        ">
+        {/* Brand */}
+
+        <div
+          className="
+    flex h-14 shrink-0 items-center
+    justify-center rounded-full
+    bg-linear-to-br from-burgundy to-wine
+    px-5
+    shadow-md shadow-burgundy/15
+  ">
           <BrandLogo variant="dark" />
         </div>
-
         {/* Desktop navigation */}
 
         <div className="hidden items-center gap-1 lg:flex">
@@ -115,24 +101,19 @@ export function Navbar() {
               className={cn(
                 "flex items-center gap-1 rounded-full px-5 py-3 text-sm font-medium",
                 "hover:bg-secondary",
-                productOpen && "bg-secondary text-primary"
-              )}
-            >
+                productOpen && "bg-secondary text-primary",
+              )}>
               Product
-
               <ChevronDown
                 size={15}
                 className={cn(
                   "transition-transform motion-reduce:transition-none",
-                  productOpen && "rotate-180"
+                  productOpen && "rotate-180",
                 )}
               />
             </button>
 
-            <div
-              id="product-navigation"
-              hidden={!productOpen}
-            >
+            <div id="product-navigation" hidden={!productOpen}>
               {productOpen && (
                 <motion.div
                   initial={{
@@ -147,8 +128,7 @@ export function Navbar() {
                     absolute left-0 top-[calc(100%+16px)]
                     w-80 rounded-3xl border border-border
                     bg-surface p-3 shadow-xl
-                  "
-                >
+                  ">
                   {productNavigation.map((item) => (
                     <Link
                       key={item.href}
@@ -157,9 +137,9 @@ export function Navbar() {
                       className="
                         group block rounded-2xl p-4
                         hover:bg-secondary
-                      "
-                    >
-                      <div className="
+                      ">
+                      <div
+                        className="
                         flex items-center justify-between
                         font-medium text-primary
                       ">
@@ -186,8 +166,7 @@ export function Navbar() {
                 rounded-full px-5 py-3
                 text-sm font-medium
                 transition-colors hover:bg-secondary
-              "
-            >
+              ">
               {item.label}
             </Link>
           ))}
@@ -200,8 +179,7 @@ export function Navbar() {
             href="/login"
             className={buttonVariants({
               variant: "ghost",
-            })}
-          >
+            })}>
             Sign in
           </Link>
 
@@ -209,9 +187,8 @@ export function Navbar() {
             href="/register"
             className={cn(
               buttonVariants(),
-              "bg-linear-to-r from-burgundy to-wine text-white"
-            )}
-          >
+              "bg-linear-to-r from-burgundy to-wine text-white",
+            )}>
             Start building
             <ArrowUpRight size={16} />
           </Link>
@@ -234,19 +211,14 @@ export function Navbar() {
               variant: "secondary",
               size: "icon",
             }),
-            "mr-2 lg:hidden"
-          )}
-        >
+            "mr-2 lg:hidden",
+          )}>
           {mobileOpen ? <X /> : <Menu />}
         </button>
 
         {/* Mobile navigation */}
 
-        <div
-          id="mobile-navigation"
-          hidden={!mobileOpen}
-          className="lg:hidden"
-        >
+        <div id="mobile-navigation" hidden={!mobileOpen} className="lg:hidden">
           {mobileOpen && (
             <motion.div
               initial={{
@@ -262,32 +234,30 @@ export function Navbar() {
                 max-h-[75dvh] overflow-y-auto
                 rounded-3xl border border-border
                 bg-surface p-5 shadow-xl
-              "
-            >
-              <p className="
+              ">
+              <p
+                className="
                 mb-2 px-3 text-xs font-semibold
                 uppercase tracking-widest text-muted
               ">
                 Product
               </p>
 
-              {[...productNavigation, ...navigation].map(
-                (item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMenus}
-                    className="
+              {[...productNavigation, ...navigation].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenus}
+                  className="
                       block rounded-xl px-3 py-3
                       font-medium hover:bg-secondary
-                    "
-                  >
-                    {item.label}
-                  </Link>
-                )
-              )}
+                    ">
+                  {item.label}
+                </Link>
+              ))}
 
-              <div className="
+              <div
+                className="
                 mt-4 flex flex-col gap-3
                 border-t border-border pt-4
               ">
@@ -296,16 +266,14 @@ export function Navbar() {
                   onClick={closeMenus}
                   className={buttonVariants({
                     variant: "outline",
-                  })}
-                >
+                  })}>
                   Sign in
                 </Link>
 
                 <Link
                   href="/register"
                   onClick={closeMenus}
-                  className={buttonVariants()}
-                >
+                  className={buttonVariants()}>
                   Start building
                   <ArrowUpRight size={16} />
                 </Link>
