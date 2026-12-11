@@ -1,26 +1,140 @@
+
 @import "tailwindcss";
 
+/* ======================================
+   VELORA — DESIGN TOKENS
+   ====================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colors */
+  --brand-wine: #451324;
+  --brand-burgundy: #80263c;
+  --brand-berry: #a83e5a;
+  --brand-rose: #d79baa;
+  --brand-blush: #f4dce0;
+  --brand-ivory: #fff8f6;
+
+  /* Semantic colors */
+  --background: #fff8f6;
+  --foreground: #2b2024;
+
+  --primary: #80263c;
+  --primary-hover: #671b30;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f4dce0;
+  --secondary-foreground: #451324;
+
+  --surface: #ffffff;
+  --muted: #79666b;
+  --border: #e8d5d9;
+
+  /* Feedback colors */
+  --success: #26734d;
+  --warning: #a16207;
+  --error: #b42318;
+
+  /* Radius */
+  --radius-card: 1.5rem;
+  --radius-input: 0.75rem;
+  --radius-button: 9999px;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 32px rgb(128 38 60 / 8%);
+  --shadow-elevated: 0 16px 48px rgb(69 19 36 / 14%);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
 }
 
+/* Dark theme */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #1c1016;
+  --foreground: #fff8f6;
+
+  --primary: #d79baa;
+  --primary-hover: #e5b5c0;
+  --primary-foreground: #451324;
+
+  --secondary: #451324;
+  --secondary-foreground: #f4dce0;
+
+  --surface: #2b1820;
+  --muted: #c5a8b1;
+  --border: #54313e;
+
+  --success: #86efac;
+  --warning: #fcd34d;
+  --error: #fca5a5;
+}
+
+/* Tailwind CSS theme mapping */
 @theme inline {
+  --color-wine: var(--brand-wine);
+  --color-burgundy: var(--brand-burgundy);
+  --color-berry: var(--brand-berry);
+  --color-rose: var(--brand-rose);
+  --color-blush: var(--brand-blush);
+  --color-ivory: var(--brand-ivory);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base styles */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist), sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--brand-blush);
+  color: var(--brand-wine);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
