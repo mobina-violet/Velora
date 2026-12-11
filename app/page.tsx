@@ -3,8 +3,9 @@ import { Navbar } from "@/components/layout/navbar";
 
 import { HeroSection } from "@/features/landing/components/hero/hero-section";
 
+import { FeaturesSection } from "@/features/landing/components/features/feature-section";
+
 const sections = [
-  { id: "features", title: "Features" },
   { id: "builder", title: "Form Builder" },
   { id: "templates", title: "Templates" },
   { id: "analytics", title: "Analytics" },
@@ -22,6 +23,8 @@ export default function Home() {
 
       <main>
         <HeroSection />
+
+        <FeaturesSection />
 
         {sections.map((section) => (
           <section
