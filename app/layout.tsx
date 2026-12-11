@@ -38,6 +38,7 @@ export default function RootLayout({
         className={`${geist.variable} ${playfair.variable} antialiased`}
       >
         {children}
+        
       </body>
     </html>
   );
