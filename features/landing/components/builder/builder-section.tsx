@@ -1,12 +1,6 @@
-
 import Image from "next/image";
 
-import {
-  Sparkles,
-  MousePointer2,
-  Palette,
-  Zap,
-} from "lucide-react";
+import { Sparkles, MousePointer2, Palette, Zap } from "lucide-react";
 
 import { BuilderDemo } from "./builder-demo";
 
@@ -35,8 +29,7 @@ export function BuilderSection() {
         scroll-mt-28 bg-linear-to-br
         from-[#FFF8F6] via-[#F4DCE0] to-[#E8BCC7]
         py-20 sm:py-28 lg:py-32
-      "
-    >
+      ">
       <Image
         src="/images/ribbons/blush-wave.webp"
         alt=""
@@ -62,13 +55,16 @@ export function BuilderSection() {
         "
       />
 
-      <div className="
+      <div
+        className="
         mx-auto max-w-7xl px-5 sm:px-10
       ">
-        <div className="
+        <div
+          className="
           mx-auto mb-12 max-w-3xl text-center
         ">
-          <span className="
+          <span
+            className="
             mb-6 inline-flex items-center gap-2
             rounded-full border border-white/80
             bg-white/50 px-4 py-2
@@ -81,32 +77,33 @@ export function BuilderSection() {
 
           <h2
             id="builder-heading"
+            tabIndex={-1}
             className="
               font-display
               text-[clamp(2.5rem,5vw,4.5rem)]
               leading-[1.05]
               tracking-[-0.045em] text-wine
-            "
-          >
+            ">
             Don't just imagine it.
-
-            <span className="
+            <span
+              className="
               block italic text-burgundy
             ">
               Create it.
             </span>
           </h2>
 
-          <p className="
+          <p
+            className="
             mx-auto mt-6 max-w-xl
             text-base leading-relaxed text-wine/75
           ">
-            Experience the freedom of building your
-            own forms. Add elements, rearrange fields
-            and make every detail yours.
+            Experience the freedom of building your own forms. Add elements,
+            rearrange fields and make every detail yours.
           </p>
 
-          <div className="
+          <div
+            className="
             mt-7 flex flex-wrap justify-center
             gap-3 sm:gap-5
           ">
@@ -116,12 +113,8 @@ export function BuilderSection() {
                 className="
                   flex items-center gap-2
                   text-xs font-medium text-wine
-                "
-              >
-                <Icon
-                  size={16}
-                  className="text-burgundy"
-                />
+                ">
+                <Icon size={16} className="text-burgundy" />
 
                 {label}
               </div>
@@ -131,11 +124,11 @@ export function BuilderSection() {
 
         <BuilderDemo />
 
-        <p className="
+        <p
+          className="
           mt-6 text-center text-xs text-wine/70
         ">
-          A little creativity goes a long way.
-          No account required.
+          A little creativity goes a long way. No account required.
         </p>
       </div>
     </section>

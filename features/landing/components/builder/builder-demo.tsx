@@ -1,8 +1,6 @@
 
 "use client";
 
-import { useReducer } from "react";
-
 import { DragDropProvider } from "@dnd-kit/react";
 import { move } from "@dnd-kit/helpers";
 
@@ -23,8 +21,11 @@ import {
 import { Button } from "@/components/ui/button";
 
 import {
-  builderReducer,
-  initialState,
+  useBuilderState,
+  useBuilderDispatch,
+} from "./builder-context";
+
+import {
   fieldLabels,
   type FieldType,
 } from "./builder-model";
@@ -50,10 +51,8 @@ const themes = [
 const MAX_FIELDS = 8;
 
 export function BuilderDemo() {
-  const [state, dispatch] = useReducer(
-    builderReducer,
-    initialState
-  );
+  const state = useBuilderState();
+  const dispatch = useBuilderDispatch();
 
   function addField(type: FieldType) {
     if (state.fields.length >= MAX_FIELDS) return;
@@ -80,14 +79,13 @@ export function BuilderDemo() {
         border border-border bg-ivory
       ">
         {/* Toolbar */}
+
         <div className="
           flex flex-wrap items-center
           justify-between gap-3
           border-b border-border p-4 sm:px-6
         ">
-          <div className="
-            flex items-center gap-3
-          ">
+          <div className="flex items-center gap-3">
             <div className="
               flex size-10 items-center justify-center
               rounded-xl bg-blush text-burgundy
@@ -121,11 +119,13 @@ export function BuilderDemo() {
         </div>
 
         {/* Builder workspace */}
+
         <div className="
           grid min-w-0 grid-cols-1
           xl:grid-cols-[190px_minmax(0,1fr)_minmax(0,1.15fr)]
         ">
           {/* Field library */}
+
           <aside className="
             border-b border-border bg-white/40
             p-5 xl:border-b-0 xl:border-r
@@ -167,6 +167,7 @@ export function BuilderDemo() {
                   <Icon
                     size={16}
                     className="shrink-0 text-burgundy"
+                    aria-hidden="true"
                   />
 
                   <span className="flex-1">
@@ -176,6 +177,7 @@ export function BuilderDemo() {
                   <Plus
                     size={13}
                     className="shrink-0 text-burgundy"
+                    aria-hidden="true"
                   />
                 </button>
               ))}
@@ -193,6 +195,7 @@ export function BuilderDemo() {
           </aside>
 
           {/* Editor panel */}
+
           <div className="
             min-w-0 border-b border-border
             p-5 xl:border-b-0 xl:border-r
@@ -212,6 +215,7 @@ export function BuilderDemo() {
 
             <input
               id="builder-title"
+              type="text"
               value={state.title}
               maxLength={80}
               onChange={(event) =>
@@ -226,6 +230,8 @@ export function BuilderDemo() {
                 px-4 py-3 text-sm text-wine
               "
             />
+
+            {/* Drag and Drop */}
 
             <DragDropProvider
               onDragEnd={(event) => {
@@ -249,6 +255,8 @@ export function BuilderDemo() {
               </div>
             </DragDropProvider>
 
+            {/* Empty state */}
+
             {state.fields.length === 0 && (
               <div className="
                 rounded-2xl border border-dashed
@@ -261,6 +269,7 @@ export function BuilderDemo() {
             )}
 
             {/* Theme controls */}
+
             <div className="
               mt-6 border-t border-border pt-5
             ">
@@ -271,6 +280,7 @@ export function BuilderDemo() {
                 <Palette
                   size={17}
                   className="text-burgundy"
+                  aria-hidden="true"
                 />
 
                 Appearance
@@ -308,7 +318,7 @@ export function BuilderDemo() {
                     "
                   >
                     {state.color === theme.color && (
-                      <Check size={16} />
+                      <Check size={16} aria-hidden="true" />
                     )}
                   </button>
                 ))}
@@ -317,6 +327,7 @@ export function BuilderDemo() {
           </div>
 
           {/* Live preview */}
+
           <div className="
             min-w-0 bg-blush/40 p-5 sm:p-7
           ">
@@ -328,7 +339,7 @@ export function BuilderDemo() {
                 flex items-center gap-2
                 text-sm font-medium text-wine
               ">
-                <Eye size={17} />
+                <Eye size={17} aria-hidden="true" />
                 Live preview
               </span>
 

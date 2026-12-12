@@ -1,10 +1,4 @@
-
-export type FieldType =
-  | "text"
-  | "email"
-  | "number"
-  | "textarea"
-  | "checkbox";
+export type FieldType = "text" | "email" | "number" | "textarea" | "checkbox";
 
 export type FormField = {
   id: string;
@@ -56,11 +50,17 @@ export type BuilderAction =
   | { type: "REORDER_FIELDS"; fields: FormField[] }
   | { type: "UPDATE_TITLE"; title: string }
   | { type: "UPDATE_COLOR"; color: string }
-  | { type: "RESET" };
+  | { type: "RESET" }
+  | {
+      type: "LOAD_TEMPLATE";
+      title: string;
+      color: string;
+      fields: FormField[];
+    };
 
 export function builderReducer(
   state: BuilderState,
-  action: BuilderAction
+  action: BuilderAction,
 ): BuilderState {
   switch (action.type) {
     case "ADD_FIELD":
@@ -72,18 +72,14 @@ export function builderReducer(
     case "REMOVE_FIELD":
       return {
         ...state,
-        fields: state.fields.filter(
-          (field) => field.id !== action.id
-        ),
+        fields: state.fields.filter((field) => field.id !== action.id),
       };
 
     case "UPDATE_LABEL":
       return {
         ...state,
         fields: state.fields.map((field) =>
-          field.id === action.id
-            ? { ...field, label: action.label }
-            : field
+          field.id === action.id ? { ...field, label: action.label } : field,
         ),
       };
 
@@ -93,7 +89,7 @@ export function builderReducer(
         fields: state.fields.map((field) =>
           field.id === action.id
             ? { ...field, required: !field.required }
-            : field
+            : field,
         ),
       };
 
