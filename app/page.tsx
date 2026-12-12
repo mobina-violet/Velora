@@ -1,5 +1,6 @@
 
-import { Navbar } from "@/components/layout/navbar";
+import { Navbar } from
+  "@/components/layout/navbar";
 
 import { HeroSection } from
   "@/features/landing/components/hero/hero-section";
@@ -16,14 +17,11 @@ import { BuilderProvider } from
 import { TemplatesSection } from
   "@/features/landing/components/templates/template-section";
 
-const sections = [
-  { id: "analytics", title: "Analytics" },
-  { id: "pricing", title: "Pricing" },
-  {
-    id: "faq",
-    title: "Frequently asked questions",
-  },
-];
+import { AnalyticsSection } from
+  "@/features/landing/components/analytics/analytics-section";
+
+import { PricingSection } from
+  "@/features/landing/components/pricing/pricing-section";
 
 export default function Home() {
   return (
@@ -40,23 +38,24 @@ export default function Home() {
           <TemplatesSection />
         </BuilderProvider>
 
-        {sections.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className="
-              flex min-h-[50vh] scroll-mt-28
-              items-center justify-center
-              border-t border-border px-6 py-20
-            "
-          >
-            <h2 className="
-              font-display text-4xl text-primary
-            ">
-              {section.title}
-            </h2>
-          </section>
-        ))}
+        <AnalyticsSection />
+
+        <PricingSection />
+
+        <section
+          id="faq"
+          className="
+            flex min-h-[50vh] scroll-mt-28
+            items-center justify-center
+            border-t border-border px-6 py-20
+          "
+        >
+          <h2 className="
+            font-display text-4xl text-primary
+          ">
+            Frequently asked questions
+          </h2>
+        </section>
       </main>
     </>
   );
