@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+
+#pass= velorapass2026
+
+NEXT_PUBLIC_SUPABASE_URL=https://whuyfwnxecwevkquzgex.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_GIB2elu9Pb7gx7Ck83LHxA_wxqT1Og8
