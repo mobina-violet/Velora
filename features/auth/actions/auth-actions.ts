@@ -1,4 +1,3 @@
-
 "use server";
 
 import { revalidatePath } from "next/cache";
@@ -22,9 +21,19 @@ type AuthResult = {
 export async function loginAction(
   values: unknown
 ): Promise<AuthResult> {
+  console.log("Login action started");
+
   const parsed = loginSchema.safeParse(values);
 
   if (!parsed.success) {
+    console.error(
+      "Login validation failed:",
+      parsed.error.issues.map((issue) => ({
+        field: issue.path,
+        code: issue.code,
+      }))
+    );
+
     return {
       success: false,
       message: "Please check your information.",
@@ -34,14 +43,17 @@ export async function loginAction(
   try {
     const supabase = await createClient();
 
-    const { error } =
+    const { data, error } =
       await supabase.auth.signInWithPassword({
         email: parsed.data.email.trim(),
         password: parsed.data.password,
       });
 
     if (error) {
-      console.error("Login error:", error.code);
+      console.error("Login error:", {
+        code: error.code,
+        status: error.status,
+      });
 
       if (error.code === "email_not_confirmed") {
         return {
@@ -56,6 +68,9 @@ export async function loginAction(
       };
     }
 
+    console.log("Login successful");
+    console.log("Session exists:", Boolean(data.session));
+
     revalidatePath("/", "layout");
 
     return {
@@ -63,7 +78,12 @@ export async function loginAction(
       message: "Signed in successfully.",
       redirectTo: "/dashboard",
     };
-  } catch {
+  } catch (error) {
+    console.error(
+      "Login exception:",
+      error instanceof Error ? error.message : "Unknown error"
+    );
+
     return {
       success: false,
       message: "Something went wrong. Please try again.",
@@ -132,7 +152,12 @@ export async function registerAction(
       message:
         "Check your email for a confirmation link.",
     };
-  } catch {
+  } catch (error) {
+    console.error(
+      "Registration exception:",
+      error instanceof Error ? error.message : "Unknown error"
+    );
+
     return {
       success: false,
       message: "Something went wrong. Please try again.",
