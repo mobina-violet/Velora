@@ -7,8 +7,9 @@ import {
   FileText,
   Inbox,
   Layers3,
-  Plus,
 } from "lucide-react";
+
+import { CreateFormButton } from "@/features/forms/components/create-form-button";
 
 const metrics = [
   { label: "Total forms", icon: Layers3 },
@@ -35,9 +36,7 @@ export function DashboardOverview({ name }: { name: string }) {
             <Link href="/dashboard/forms" className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-burgundy to-wine px-5 py-3 text-sm font-medium text-white shadow-md transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy">
               View my forms <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
-            <button type="button" disabled title="Form creation is coming soon" className="flex cursor-not-allowed items-center gap-2 rounded-full border border-burgundy/20 bg-white/50 px-5 py-3 text-sm font-medium text-wine/55">
-              <Plus size={16} aria-hidden="true" /> Create form
-            </button>
+            <CreateFormButton variant="outline" placement="above" />
           </div>
         </div>
 
