@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Velora
 
-## Getting Started
+A form builder where you create forms, publish them with a public link and collect responses.
+## my velora
+![نمای صفحه](public/docs/screenshot.png)
 
-First, run the development server:
+## Features
+- Email authentication and password recovery
+- Dashboard to create, edit and delete forms
+- Drag-and-drop form editor with live preview
+- Publish / unpublish with a public page at `/f/[slug]`
+- Client and server validation, honeypot spam protection
+- Landing page with an interactive builder demo, templates and pricing
 
+## Tech stack
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase,
+React Hook Form, Zod, dnd-kit, Motion, Recharts
+
+## Getting started
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create `.env.local`:
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+APP_URL=http://localhost:3000
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app expects a Supabase project with the `forms` and `form_responses` tables
+and the `get_public_form` function.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+Mobina Mohagheghi - [@mobina-violet](https://github.com/mobina-violet)
