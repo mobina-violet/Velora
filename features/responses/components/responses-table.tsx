@@ -4,14 +4,20 @@ import { formatAnswer } from "../lib/format-answer";
 
 import type { FormResponse } from "../server/get-form-responses";
 
+import { DeleteResponseButton } from "./delete-response-button";
 import { LocalTime } from "./local-time";
 
 type ResponsesTableProps = {
+  formId: string;
   fields: FormField[];
   responses: FormResponse[];
 };
 
-export function ResponsesTable({ fields, responses }: ResponsesTableProps) {
+export function ResponsesTable({
+  formId,
+  fields,
+  responses,
+}: ResponsesTableProps) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-[#ead6db] bg-white/75 print:overflow-visible print:rounded-none print:border-neutral-400">
       <table className="w-full min-w-max text-left text-sm print:min-w-0 print:text-xs">
@@ -35,6 +41,10 @@ export function ResponsesTable({ fields, responses }: ResponsesTableProps) {
                 {field.label}
               </th>
             ))}
+
+            <th scope="col" className="px-5 py-3 print:hidden">
+              <span className="sr-only">Actions</span>
+            </th>
           </tr>
         </thead>
 
@@ -60,6 +70,13 @@ export function ResponsesTable({ fields, responses }: ResponsesTableProps) {
                   </td>
                 );
               })}
+
+              <td className="px-3 py-3 text-right print:hidden">
+                <DeleteResponseButton
+                  formId={formId}
+                  responseId={response.id}
+                />
+              </td>
             </tr>
           ))}
         </tbody>

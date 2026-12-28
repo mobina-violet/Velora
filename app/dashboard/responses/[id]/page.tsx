@@ -49,8 +49,7 @@ async function FormResponsesContent({
 
       <Link
         href="/dashboard/responses"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline print:hidden"
-      >
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline print:hidden">
         <ArrowLeft size={15} aria-hidden="true" />
         Responses
       </Link>
@@ -82,12 +81,15 @@ async function FormResponsesContent({
       {failed ? (
         <div
           role="alert"
-          className="mt-8 flex items-start gap-3 rounded-2xl border border-error/20 bg-error/5 p-5 text-sm text-error"
-        >
-          <TriangleAlert size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+          className="mt-8 flex items-start gap-3 rounded-2xl border border-error/20 bg-error/5 p-5 text-sm text-error">
+          <TriangleAlert
+            size={18}
+            className="mt-0.5 shrink-0"
+            aria-hidden="true"
+          />
           <p>
-            We couldn&apos;t load the responses for this form. Refresh the
-            page to try again.
+            We couldn&apos;t load the responses for this form. Refresh the page
+            to try again.
           </p>
         </div>
       ) : responses.length === 0 ? (
@@ -116,8 +118,7 @@ async function FormResponsesContent({
             {!published && (
               <Link
                 href={`/dashboard/forms/${form.id}`}
-                className="mt-5 inline-block text-sm font-semibold text-burgundy hover:underline"
-              >
+                className="mt-5 inline-block text-sm font-semibold text-burgundy hover:underline">
                 Open the editor
               </Link>
             )}
@@ -125,7 +126,11 @@ async function FormResponsesContent({
         </div>
       ) : (
         <div className="mt-8 space-y-3">
-          <ResponsesTable fields={form.fields} responses={responses} />
+          <ResponsesTable
+            formId={form.id}
+            fields={form.fields}
+            responses={responses}
+          />
 
           {total > RESPONSES_PAGE_LIMIT && (
             <p className="text-xs text-muted">
@@ -149,8 +154,7 @@ export default function FormResponsesPage({
         <p role="status" className="p-6 text-sm text-muted">
           Loading responses…
         </p>
-      }
-    >
+      }>
       <FormResponsesContent params={params} />
     </Suspense>
   );
