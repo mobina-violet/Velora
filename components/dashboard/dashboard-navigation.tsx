@@ -15,7 +15,7 @@ const navigation = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard, enabled: true },
   { label: "My forms", href: "/dashboard/forms", icon: FileText, enabled: true },
   { label: "Templates", href: "/dashboard/templates", icon: Layers3, enabled: false },
-  { label: "Responses", href: "/dashboard/responses", icon: Inbox, enabled: false },
+  { label: "Responses", href: "/dashboard/responses", icon: Inbox, enabled: true },
   { label: "Analytics", href: "/dashboard/analytics", icon: ChartNoAxesColumnIncreasing, enabled: false },
   { label: "Settings", href: "/dashboard/settings", icon: Settings, enabled: false },
 ] as const;

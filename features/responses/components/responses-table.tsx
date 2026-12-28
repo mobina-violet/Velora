@@ -1,0 +1,69 @@
+import type { FormField } from "@/features/forms/types";
+
+import { formatAnswer } from "../lib/format-answer";
+
+import type { FormResponse } from "../server/get-form-responses";
+
+import { LocalTime } from "./local-time";
+
+type ResponsesTableProps = {
+  fields: FormField[];
+  responses: FormResponse[];
+};
+
+export function ResponsesTable({ fields, responses }: ResponsesTableProps) {
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-[#ead6db] bg-white/75">
+      <table className="w-full min-w-max text-left text-sm">
+        <caption className="sr-only">Form responses</caption>
+
+        <thead>
+          <tr className="border-b border-[#ead6db] bg-blush/40">
+            <th
+              scope="col"
+              className="whitespace-nowrap px-5 py-3 text-xs font-semibold uppercase tracking-wide text-burgundy"
+            >
+              Submitted
+            </th>
+
+            {fields.map((field) => (
+              <th
+                key={field.id}
+                scope="col"
+                className="whitespace-nowrap px-5 py-3 text-xs font-semibold uppercase tracking-wide text-burgundy"
+              >
+                {field.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+
+        <tbody>
+          {responses.map((response) => (
+            <tr
+              key={response.id}
+              className="border-b border-[#ead6db]/70 align-top last:border-0"
+            >
+              <td className="whitespace-nowrap px-5 py-4 text-muted">
+                <LocalTime value={response.submitted_at} />
+              </td>
+
+              {fields.map((field) => {
+                const text = formatAnswer(field, response.answers[field.id]);
+
+                return (
+                  <td
+                    key={field.id}
+                    className="max-w-xs whitespace-pre-wrap wrap-break-word px-5 py-4 text-wine"
+                  >
+                    {text || <span className="text-muted/60">—</span>}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

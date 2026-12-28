@@ -11,15 +11,27 @@ import {
 
 import { CreateFormButton } from "@/features/forms/components/create-form-button";
 
-const metrics = [
-  { label: "Total forms", icon: Layers3 },
-  { label: "Total views", icon: Eye },
-  { label: "Responses", icon: Inbox },
-  { label: "Completion rate", icon: ChartNoAxesColumnIncreasing },
-] as const;
+type DashboardOverviewProps = {
+  name: string;
+  // null یعنی عدد در دسترس نیست (مثلاً خطا در خوندن دیتابیس)
+  totalForms: number | null;
+  totalResponses: number | null;
+};
 
-export function DashboardOverview({ name }: { name: string }) {
+export function DashboardOverview({
+  name,
+  totalForms,
+  totalResponses,
+}: DashboardOverviewProps) {
   const firstName = name.trim().split(/\s+/)[0] || "Creator";
+
+  // بازدید و نرخ تکمیل هنوز ردیابی نمی‌شن، پس عددی ندارن.
+  const metrics = [
+    { label: "Total forms", icon: Layers3, value: totalForms },
+    { label: "Total views", icon: Eye, value: null },
+    { label: "Responses", icon: Inbox, value: totalResponses },
+    { label: "Completion rate", icon: ChartNoAxesColumnIncreasing, value: null },
+  ];
 
   return (
     <div className="space-y-7">
@@ -64,15 +76,17 @@ export function DashboardOverview({ name }: { name: string }) {
       <section aria-labelledby="metrics-title">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="metrics-title" className="font-display text-2xl text-wine">At a glance</h2>
-          <p className="text-xs text-muted">Metrics will be available when form data is connected.</p>
+          <p className="text-xs text-muted">Views and completion rate will appear once tracking is added.</p>
         </div>
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-          {metrics.map(({ label, icon: Icon }) => (
+          {metrics.map(({ label, icon: Icon, value }) => (
             <article key={label} className="min-w-0 rounded-2xl border border-[#ead6db] bg-white/75 p-4 shadow-[0_5px_20px_rgba(128,38,60,0.04)] sm:p-5">
               <span className="grid size-10 place-items-center rounded-xl bg-blush text-burgundy">
                 <Icon size={20} aria-hidden="true" />
               </span>
-              <p className="mt-4 font-display text-3xl text-wine" aria-label="Not available">—</p>
+              <p className="mt-4 font-display text-3xl text-wine" aria-label={value === null ? "Not available" : undefined}>
+                {value === null ? "—" : value}
+              </p>
               <p className="mt-1 text-sm text-muted">{label}</p>
             </article>
           ))}
@@ -92,7 +106,7 @@ export function DashboardOverview({ name }: { name: string }) {
               <FileText size={30} className="mx-auto text-burgundy" aria-hidden="true" />
               <p className="mt-3 font-medium text-wine">Your form workspace</p>
               <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-muted">
-                Saved forms will appear here once storage is connected.
+                Create, edit and publish your forms from My forms.
               </p>
             </div>
           </div>
