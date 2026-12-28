@@ -16,21 +16,31 @@ export function formatAnswer(field: FormField, value: unknown): string {
 
 // سلولی که با این کاراکترها شروع بشه، توی Excel به‌عنوان فرمول اجرا می‌شه
 // (CSV injection). یه ' اولش می‌ذاریم تا فقط متن باشه.
-function csvCell(value: string): string {
-  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+function csvCell(value: string, isPlainNumber = false): string {
+  const safe =
+    !isPlainNumber && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
 
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
+// عدد منفی واقعی (مثل -5 یا -3.2) نباید ' بگیره؛ فقط همین الگوی ساده معاف می‌شه.
+const PLAIN_NUMBER = /^-?\d+(\.\d+)?$/;
+
 export function buildCsv(fields: FormField[], responses: FormResponse[]): string {
   const header = ["Submitted at (UTC)", ...fields.map((field) => field.label)];
 
-  const rows = responses.map((response) => [
-    response.submitted_at,
-    ...fields.map((field) => formatAnswer(field, response.answers[field.id])),
-  ]);
+  const lines = [
+    header.map((cell) => csvCell(cell)).join(","),
+    ...responses.map((response) => {
+      const cells = fields.map((field) => {
+        const text = formatAnswer(field, response.answers[field.id]);
 
-  const lines = [header, ...rows].map((row) => row.map(csvCell).join(","));
+        return csvCell(text, field.type === "number" && PLAIN_NUMBER.test(text));
+      });
+
+      return [csvCell(response.submitted_at), ...cells].join(",");
+    }),
+  ];
 
   // BOM اول فایل باعث می‌شه Excel متن فارسی و یونیکد رو درست بخونه.
   return "\uFEFF" + lines.join("\r\n");

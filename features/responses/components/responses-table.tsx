@@ -13,15 +13,15 @@ type ResponsesTableProps = {
 
 export function ResponsesTable({ fields, responses }: ResponsesTableProps) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-[#ead6db] bg-white/75">
-      <table className="w-full min-w-max text-left text-sm">
+    <div className="overflow-x-auto rounded-2xl border border-[#ead6db] bg-white/75 print:overflow-visible print:rounded-none print:border-neutral-400">
+      <table className="w-full min-w-max text-left text-sm print:min-w-0 print:text-xs">
         <caption className="sr-only">Form responses</caption>
 
         <thead>
           <tr className="border-b border-[#ead6db] bg-blush/40">
             <th
               scope="col"
-              className="whitespace-nowrap px-5 py-3 text-xs font-semibold uppercase tracking-wide text-burgundy"
+              className="whitespace-nowrap px-5 py-3 text-xs font-semibold uppercase tracking-wide text-burgundy print:whitespace-normal print:px-2 print:py-2"
             >
               Submitted
             </th>
@@ -30,7 +30,7 @@ export function ResponsesTable({ fields, responses }: ResponsesTableProps) {
               <th
                 key={field.id}
                 scope="col"
-                className="whitespace-nowrap px-5 py-3 text-xs font-semibold uppercase tracking-wide text-burgundy"
+                className="whitespace-nowrap px-5 py-3 text-xs font-semibold uppercase tracking-wide text-burgundy print:whitespace-normal print:px-2 print:py-2"
               >
                 {field.label}
               </th>
@@ -44,7 +44,7 @@ export function ResponsesTable({ fields, responses }: ResponsesTableProps) {
               key={response.id}
               className="border-b border-[#ead6db]/70 align-top last:border-0"
             >
-              <td className="whitespace-nowrap px-5 py-4 text-muted">
+              <td className="whitespace-nowrap px-5 py-4 text-muted print:px-2 print:py-2">
                 <LocalTime value={response.submitted_at} />
               </td>
 
@@ -54,7 +54,7 @@ export function ResponsesTable({ fields, responses }: ResponsesTableProps) {
                 return (
                   <td
                     key={field.id}
-                    className="max-w-xs whitespace-pre-wrap wrap-break-word px-5 py-4 text-wine"
+                    className="max-w-xs whitespace-pre-wrap wrap-break-word px-5 py-4 text-wine print:max-w-none print:px-2 print:py-2"
                   >
                     {text || <span className="text-muted/60">—</span>}
                   </td>

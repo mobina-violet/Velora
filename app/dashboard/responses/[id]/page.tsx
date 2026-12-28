@@ -7,6 +7,7 @@ import { ArrowLeft, Inbox, TriangleAlert } from "lucide-react";
 import { getDashboardUser } from "@/features/dashboard/server/get-dashboard-user";
 import { formIdSchema } from "@/features/forms/schemas/form-schema";
 import { getUserForm } from "@/features/forms/server/get-user-form";
+import { PrintButton } from "@/features/print/components/print-button";
 import { ExportCsvButton } from "@/features/responses/components/export-csv-button";
 import { ResponsesTable } from "@/features/responses/components/responses-table";
 import {
@@ -41,9 +42,14 @@ async function FormResponsesContent({
 
   return (
     <section>
+      {/* جدول‌های پهن توی کاغذ افقی بهتر جا می‌شن */}
+      {form.fields.length > 4 && (
+        <style>{"@media print { @page { size: landscape; } }"}</style>
+      )}
+
       <Link
         href="/dashboard/responses"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline print:hidden"
       >
         <ArrowLeft size={15} aria-hidden="true" />
         Responses
@@ -62,11 +68,15 @@ async function FormResponsesContent({
           </p>
         </div>
 
-        <ExportCsvButton
-          title={form.title}
-          fields={form.fields}
-          responses={responses}
-        />
+        <div className="flex flex-wrap items-center gap-3 print:hidden">
+          <PrintButton disabled={responses.length === 0} />
+
+          <ExportCsvButton
+            title={form.title}
+            fields={form.fields}
+            responses={responses}
+          />
+        </div>
       </div>
 
       {failed ? (

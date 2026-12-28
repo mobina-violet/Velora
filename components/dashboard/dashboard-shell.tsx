@@ -15,8 +15,8 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   const initial = Array.from(user.name)[0]?.toUpperCase() ?? "V";
 
   return (
-    <div className="min-h-dvh bg-[#fff8f6] lg:grid lg:grid-cols-[244px_minmax(0,1fr)]">
-      <aside className="relative hidden h-dvh overflow-hidden bg-wine text-white lg:sticky lg:top-0 lg:flex lg:flex-col">
+    <div className="min-h-dvh bg-[#fff8f6] lg:grid lg:grid-cols-[244px_minmax(0,1fr)] print:block print:min-h-0">
+      <aside className="relative hidden h-dvh overflow-hidden bg-wine text-white lg:sticky lg:top-0 lg:flex lg:flex-col print:hidden">
         <Image
           src="/images/dashboard/wine-silk.webp"
           alt=""
@@ -47,7 +47,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
       </aside>
 
       <div className="min-w-0">
-        <header className="border-b border-[#e8d0d5] bg-white/85 backdrop-blur-xl">
+        <header className="border-b border-[#e8d0d5] bg-white/85 backdrop-blur-xl print:hidden">
           <div className="mx-auto flex min-h-[72px] max-w-[1520px] items-center justify-between gap-3 px-4 py-3 sm:px-7 lg:px-8">
             <div className="flex min-w-0 items-center gap-2">
               <Link href="/dashboard" className="flex items-center gap-2 text-wine lg:hidden">
@@ -83,7 +83,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
           <DashboardNavigation mobile />
         </header>
 
-        <main className="mx-auto max-w-[1520px] px-4 py-6 sm:px-7 lg:px-8 lg:py-8">
+        <main className="mx-auto max-w-[1520px] px-4 py-6 sm:px-7 lg:px-8 lg:py-8 print:max-w-none print:p-0">
           {children}
         </main>
       </div>

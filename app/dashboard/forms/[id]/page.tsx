@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Printer } from "lucide-react";
 
 import { getDashboardUser } from "@/features/dashboard/server/get-dashboard-user";
 import { FormEditor } from "@/features/forms/components/form-editor";
@@ -38,6 +40,16 @@ async function EditFormContent({
         status={form.status}
         savedFieldCount={form.fields.length}
       />
+
+      <div className="flex justify-end">
+        <Link
+          href={`/dashboard/forms/${form.id}/print`}
+          className="inline-flex items-center gap-2 text-sm font-medium text-burgundy hover:underline"
+        >
+          <Printer size={16} aria-hidden="true" />
+          Print blank form
+        </Link>
+      </div>
 
       <FormEditor form={form} />
     </div>
