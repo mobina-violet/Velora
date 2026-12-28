@@ -41,6 +41,3 @@ yarn-error.log*
 next-env.d.ts
 
 
-NEXT_PUBLIC_SUPABASE_URL=https://whuyfwnxecwevkquzgex.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_GIB2elu9Pb7gx7Ck83LHxA_wxqT1Og8
-AGENTS.md
