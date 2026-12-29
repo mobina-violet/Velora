@@ -2,6 +2,7 @@ import { cache } from "react";
 
 import { createClient } from "@/lib/supabase/server";
 
+import { normalizeTheme } from "../lib/form-themes";
 import { formFieldSchema } from "../schemas/form-schema";
 
 import type { FormField, FormStatus, FormSummary } from "../types";
@@ -13,7 +14,7 @@ export const getUserForm = cache(
     const { data, error } = await supabase
       .from("forms")
       .select(
-        "id, title, description, slug, status, fields, created_at, updated_at"
+        "id, title, description, slug, status, theme, fields, created_at, updated_at"
       )
       .eq("id", formId)
       .eq("user_id", userId)
@@ -43,6 +44,7 @@ export const getUserForm = cache(
       description: data.description ?? null,
       slug: data.slug,
       status: data.status as FormStatus,
+      theme: normalizeTheme(data.theme),
       fields,
       created_at: data.created_at,
       updated_at: data.updated_at,

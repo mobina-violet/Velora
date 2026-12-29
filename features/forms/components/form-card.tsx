@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { FileText, Pencil } from "lucide-react";
 
+import { getThemeColor } from "../lib/form-themes";
+
 import type { FormSummary } from "../types";
 
 import { DeleteFormButton } from "./delete-form-button";
@@ -31,7 +33,11 @@ export function FormCard({ form }: { form: FormSummary }) {
       "
     >
       <div className="flex items-start justify-between gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blush text-burgundy">
+        <span
+          data-theme={form.theme}
+          style={{ backgroundColor: getThemeColor(form.theme) }}
+          className="grid size-10 shrink-0 place-items-center rounded-xl text-white"
+        >
           <FileText size={20} aria-hidden="true" />
         </span>
 

@@ -2,6 +2,7 @@ import { cache } from "react";
 
 import { createClient } from "@/lib/supabase/server";
 
+import { normalizeTheme, type FormThemeId } from "../lib/form-themes";
 import { formFieldSchema } from "../schemas/form-schema";
 
 import type { FormField } from "../types";
@@ -11,6 +12,7 @@ export type PublicForm = {
   title: string;
   description: string;
   slug: string;
+  theme: FormThemeId;
   fields: FormField[];
 };
 
@@ -51,6 +53,7 @@ export const getPublicForm = cache(
       description:
         typeof form.description === "string" ? form.description : "",
       slug: String(form.slug),
+      theme: normalizeTheme(form.theme),
       fields,
     };
   }

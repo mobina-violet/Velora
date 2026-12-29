@@ -14,6 +14,7 @@ import { move } from "@dnd-kit/helpers";
 import {
   AlignLeft,
   ArrowLeft,
+  Check,
   CircleAlert,
   CircleCheck,
   Eye,
@@ -37,6 +38,11 @@ import {
 import { SortableField } from "@/features/landing/components/builder/sortable-field";
 
 import { updateFormAction } from "../actions/forms-actions";
+import {
+  FORM_THEMES,
+  getThemeColor,
+  type FormThemeId,
+} from "../lib/form-themes";
 import { MAX_FORM_FIELDS, updateFormSchema } from "../schemas/form-schema";
 
 import type { FormSummary } from "../types";
@@ -56,9 +62,10 @@ type Notice = { type: "success" | "error"; text: string };
 function snapshot(
   title: string,
   description: string,
+  theme: FormThemeId,
   fields: BuilderState["fields"]
 ) {
-  return JSON.stringify({ title, description, fields });
+  return JSON.stringify({ title, description, theme, fields });
 }
 
 export function FormEditor({ form }: { form: FormSummary }) {
@@ -74,14 +81,15 @@ export function FormEditor({ form }: { form: FormSummary }) {
   );
 
   const [description, setDescription] = useState(form.description ?? "");
+  const [theme, setTheme] = useState<FormThemeId>(form.theme);
   const [savedSnapshot, setSavedSnapshot] = useState(() =>
-    snapshot(form.title, form.description ?? "", form.fields)
+    snapshot(form.title, form.description ?? "", form.theme, form.fields)
   );
   const [notice, setNotice] = useState<Notice | null>(null);
   const [pending, startTransition] = useTransition();
 
   const dirty =
-    snapshot(state.title, description, state.fields) !== savedSnapshot;
+    snapshot(state.title, description, theme, state.fields) !== savedSnapshot;
 
   const atLimit = state.fields.length >= MAX_FORM_FIELDS;
 
@@ -123,6 +131,7 @@ export function FormEditor({ form }: { form: FormSummary }) {
       id: form.id,
       title: state.title,
       description,
+      theme,
       fields: state.fields,
     });
 
@@ -134,7 +143,12 @@ export function FormEditor({ form }: { form: FormSummary }) {
       return;
     }
 
-    const savingSnapshot = snapshot(state.title, description, state.fields);
+    const savingSnapshot = snapshot(
+      state.title,
+      description,
+      theme,
+      state.fields
+    );
 
     startTransition(async () => {
       const result = await updateFormAction(parsed.data);
@@ -285,6 +299,56 @@ export function FormEditor({ form }: { form: FormSummary }) {
             "
           />
 
+          {/* Color */}
+
+          <fieldset className="mt-5">
+            <legend className="mb-2 text-sm font-medium text-wine">
+              Color
+            </legend>
+
+            <div className="flex flex-wrap gap-2">
+              {FORM_THEMES.map((option) => {
+                const selected = theme === option.id;
+
+                return (
+                  <label key={option.id} className="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="form-theme"
+                      value={option.id}
+                      checked={selected}
+                      onChange={() => setTheme(option.id)}
+                      className="peer sr-only"
+                    />
+
+                    <span
+                      className="
+                        flex items-center gap-2 rounded-full
+                        border border-border bg-white py-2 pl-2 pr-4
+                        text-xs font-medium text-wine transition-colors
+                        hover:border-rose
+                        peer-checked:border-wine peer-checked:bg-blush/50
+                        peer-focus-visible:outline-2
+                        peer-focus-visible:outline-offset-2
+                        peer-focus-visible:outline-burgundy
+                      "
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="grid size-6 place-items-center rounded-full text-white"
+                        style={{ backgroundColor: option.color }}
+                      >
+                        {selected && <Check size={14} />}
+                      </span>
+
+                      {option.name}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
           {/* Add elements */}
 
           <div className="mt-6 border-t border-border pt-5">
@@ -377,6 +441,7 @@ export function FormEditor({ form }: { form: FormSummary }) {
             title={state.title}
             description={description}
             fields={state.fields}
+            color={getThemeColor(theme)}
           />
         </section>
       </div>

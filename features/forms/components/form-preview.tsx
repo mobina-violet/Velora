@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
@@ -12,6 +13,7 @@ type FormPreviewProps = {
   title: string;
   description: string;
   fields: FormField[];
+  color: string;
 };
 
 const inputClassName = `
@@ -30,11 +32,13 @@ function PreviewField({ field }: { field: FormField }) {
         htmlFor={id}
         className="flex items-center gap-3 text-sm text-wine"
       >
-        <input id={id} type="checkbox" className="size-4 accent-burgundy" />
+        <input id={id} type="checkbox" className="size-4 accent-(--form-accent)" />
 
         {label}
 
-        {field.required && <span className="text-burgundy">*</span>}
+        {field.required && (
+          <span className="text-(--form-accent)">*</span>
+        )}
       </label>
     );
   }
@@ -47,7 +51,9 @@ function PreviewField({ field }: { field: FormField }) {
       >
         {label}
 
-        {field.required && <span className="ml-1 text-burgundy">*</span>}
+        {field.required && (
+          <span className="ml-1 text-(--form-accent)">*</span>
+        )}
       </label>
 
       {field.type === "textarea" ? (
@@ -75,10 +81,14 @@ export function FormPreview({
   title,
   description,
   fields,
+  color,
 }: FormPreviewProps) {
   return (
-    <div className="mx-auto w-full max-w-md overflow-hidden rounded-[24px] border border-white bg-white shadow-xl shadow-burgundy/10">
-      <div className="relative flex h-32 items-center overflow-hidden bg-burgundy px-6">
+    <div
+      style={{ "--form-accent": color } as CSSProperties}
+      className="mx-auto w-full max-w-md overflow-hidden rounded-[24px] border border-white bg-white shadow-xl shadow-burgundy/10"
+    >
+      <div className="relative flex h-32 items-center overflow-hidden bg-(--form-accent) px-6">
         <Image
           src="/images/flowers/blush-lily.webp"
           alt=""
@@ -122,7 +132,7 @@ export function FormPreview({
           type="button"
           aria-disabled="true"
           tabIndex={-1}
-          className="flex w-full cursor-default items-center justify-center gap-2 rounded-xl bg-burgundy px-5 py-3.5 font-medium text-white opacity-90"
+          className="flex w-full cursor-default items-center justify-center gap-2 rounded-xl bg-(--form-accent) px-5 py-3.5 font-medium text-white opacity-90"
         >
           Submit
           <ArrowRight size={16} aria-hidden="true" />

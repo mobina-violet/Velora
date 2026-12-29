@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { FORM_THEME_IDS } from "../lib/form-themes";
+
 export const MAX_FORM_FIELDS = 30;
 
 export const createFormSchema = z.object({
@@ -33,6 +35,10 @@ export const formFieldSchema = z.object({
   required: z.boolean(),
 });
 
+export const themeSchema = z.enum(FORM_THEME_IDS, {
+  error: "Choose one of the available colors.",
+});
+
 export const updateFormSchema = z.object({
   id: formIdSchema,
   title: createFormSchema.shape.title,
@@ -40,6 +46,7 @@ export const updateFormSchema = z.object({
     .string()
     .trim()
     .max(300, "Description must be 300 characters or fewer."),
+  theme: themeSchema,
   fields: z
     .array(formFieldSchema)
     .max(

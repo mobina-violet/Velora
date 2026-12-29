@@ -132,7 +132,7 @@ export async function updateFormAction(
     };
   }
 
-  const { id, title, description, fields } = parsed.data;
+  const { id, title, description, theme, fields } = parsed.data;
 
   try {
     const { supabase, user } = await getAuthenticatedUser();
@@ -146,6 +146,7 @@ export async function updateFormAction(
       .update({
         title,
         description,
+        theme,
         fields,
         updated_at: new Date().toISOString(),
       })

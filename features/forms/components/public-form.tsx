@@ -1,10 +1,16 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
+import {
+  useState,
+  useTransition,
+  type CSSProperties,
+  type FormEvent,
+} from "react";
 
 import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 
 import { submitResponseAction } from "../actions/response-actions";
+import { getThemeColor } from "../lib/form-themes";
 import { validateAnswers, type Answers } from "../lib/validate-answers";
 
 import type { PublicForm as PublicFormData } from "../server/get-public-form";
@@ -13,8 +19,8 @@ import type { FormField } from "../types";
 const inputClassName = `
   w-full rounded-xl border bg-[#FFF8F6] px-4 py-3 text-sm
   text-wine placeholder:text-muted/70
-  focus:border-burgundy focus:outline-none
-  focus:ring-2 focus:ring-burgundy/15
+  focus:border-(--form-accent) focus:outline-none
+  focus:ring-2 focus:ring-(--form-accent)/20
 `;
 
 type Values = Record<string, string | boolean>;
@@ -53,12 +59,14 @@ function FieldInput({
             aria-invalid={!!error}
             aria-describedby={error ? errorId : undefined}
             onChange={(event) => onChange(event.target.checked)}
-            className="mt-0.5 size-4 accent-burgundy"
+            className="mt-0.5 size-4 accent-(--form-accent)"
           />
 
           <span>
             {label}
-            {field.required && <span className="ml-1 text-burgundy">*</span>}
+            {field.required && (
+              <span className="ml-1 text-(--form-accent)">*</span>
+            )}
           </span>
         </label>
 
@@ -71,7 +79,9 @@ function FieldInput({
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-medium text-wine">
         {label}
-        {field.required && <span className="ml-1 text-burgundy">*</span>}
+        {field.required && (
+          <span className="ml-1 text-(--form-accent)">*</span>
+        )}
       </label>
 
       {field.type === "textarea" ? (
@@ -165,9 +175,13 @@ export function PublicForm({ form }: { form: PublicFormData }) {
     setSubmitted(false);
   }
 
+  const themeStyle = {
+    "--form-accent": getThemeColor(form.theme),
+  } as CSSProperties;
+
   if (submitted) {
     return (
-      <div role="status" className="p-8 text-center sm:p-10">
+      <div role="status" style={themeStyle} className="p-8 text-center sm:p-10">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-success/10 text-success">
           <CircleCheck size={28} aria-hidden="true" />
         </span>
@@ -181,7 +195,7 @@ export function PublicForm({ form }: { form: PublicFormData }) {
         <button
           type="button"
           onClick={resetForm}
-          className="mt-6 rounded-full border border-burgundy/25 px-5 py-2.5 text-sm font-medium text-wine transition-colors hover:bg-blush/50"
+          className="mt-6 rounded-full border border-(--form-accent)/30 px-5 py-2.5 text-sm font-medium text-wine transition-colors hover:bg-blush/50"
         >
           Submit another response
         </button>
@@ -190,7 +204,12 @@ export function PublicForm({ form }: { form: PublicFormData }) {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-8">
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      style={themeStyle}
+      className="space-y-5 p-6 sm:p-8"
+    >
       <div>
         <h1 className="wrap-break-word font-display text-4xl leading-tight text-wine">
           {form.title}
@@ -246,7 +265,7 @@ export function PublicForm({ form }: { form: PublicFormData }) {
         disabled={pending}
         className="
           flex w-full items-center justify-center gap-2 rounded-xl
-          bg-linear-to-r from-burgundy to-wine px-5 py-3.5
+          bg-(--form-accent) px-5 py-3.5
           font-medium text-white transition hover:opacity-90
           disabled:cursor-not-allowed disabled:opacity-60
         "
