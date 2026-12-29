@@ -10,6 +10,8 @@ import { getUserForm } from "@/features/forms/server/get-user-form";
 import { PrintButton } from "@/features/print/components/print-button";
 import { ExportCsvButton } from "@/features/responses/components/export-csv-button";
 import { ResponsesTable } from "@/features/responses/components/responses-table";
+import { getCompletionRate } from "@/features/views/lib/completion-rate";
+import { getViewCounts } from "@/features/views/server/get-view-counts";
 import {
   getFormResponses,
   RESPONSES_PAGE_LIMIT,
@@ -37,7 +39,13 @@ async function FormResponsesContent({
     notFound();
   }
 
-  const { responses, total, failed } = await getFormResponses(form.id);
+  const [{ responses, total, failed }, viewCounts] = await Promise.all([
+    getFormResponses(form.id),
+    getViewCounts(user.id),
+  ]);
+
+  const views = viewCounts ? (viewCounts.byForm[form.id] ?? 0) : null;
+  const rate = views === null ? null : getCompletionRate(total, views);
   const published = form.status === "published";
 
   return (
@@ -63,7 +71,14 @@ async function FormResponsesContent({
           <p className="mt-2 text-sm text-muted">
             {failed
               ? "Responses couldn't be loaded."
-              : `${total} ${total === 1 ? "response" : "responses"}`}
+              : [
+                  `${total} ${total === 1 ? "response" : "responses"}`,
+                  views !== null &&
+                    `${views} ${views === 1 ? "view" : "views"}`,
+                  rate !== null && `${rate}% completion`,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
           </p>
         </div>
 

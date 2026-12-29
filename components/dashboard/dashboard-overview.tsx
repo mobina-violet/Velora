@@ -16,21 +16,33 @@ type DashboardOverviewProps = {
   // null یعنی عدد در دسترس نیست (مثلاً خطا در خوندن دیتابیس)
   totalForms: number | null;
   totalResponses: number | null;
+  totalViews: number | null;
+  // درصد (۰ تا ۱۰۰)؛ null یعنی هنوز بازدیدی نیست
+  completionRate: number | null;
 };
 
 export function DashboardOverview({
   name,
   totalForms,
   totalResponses,
+  totalViews,
+  completionRate,
 }: DashboardOverviewProps) {
   const firstName = name.trim().split(/\s+/)[0] || "Creator";
 
-  // بازدید و نرخ تکمیل هنوز ردیابی نمی‌شن، پس عددی ندارن.
-  const metrics = [
+  const metrics: {
+    label: string;
+    icon: typeof Layers3;
+    value: string | number | null;
+  }[] = [
     { label: "Total forms", icon: Layers3, value: totalForms },
-    { label: "Total views", icon: Eye, value: null },
+    { label: "Total views", icon: Eye, value: totalViews },
     { label: "Responses", icon: Inbox, value: totalResponses },
-    { label: "Completion rate", icon: ChartNoAxesColumnIncreasing, value: null },
+    {
+      label: "Completion rate",
+      icon: ChartNoAxesColumnIncreasing,
+      value: completionRate === null ? null : `${completionRate}%`,
+    },
   ];
 
   return (
@@ -76,7 +88,7 @@ export function DashboardOverview({
       <section aria-labelledby="metrics-title">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="metrics-title" className="font-display text-2xl text-wine">At a glance</h2>
-          <p className="text-xs text-muted">Views and completion rate will appear once tracking is added.</p>
+          <p className="text-xs text-muted">Completion rate is responses divided by views.</p>
         </div>
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           {metrics.map(({ label, icon: Icon, value }) => (

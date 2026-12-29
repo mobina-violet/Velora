@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { PublicForm } from "@/features/forms/components/public-form";
 import { getThemeColor } from "@/features/forms/lib/form-themes";
 import { getPublicForm } from "@/features/forms/server/get-public-form";
+import { ViewTracker } from "@/features/views/components/view-tracker";
 
 export const metadata: Metadata = {
   title: "Form | Velora",
@@ -49,6 +50,7 @@ async function PublicFormContent({
     <>
       <FormBanner color={getThemeColor(form.theme)} />
       <PublicForm form={form} />
+      <ViewTracker slug={form.slug} />
     </>
   );
 }
